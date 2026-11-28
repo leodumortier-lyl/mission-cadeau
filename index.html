@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Mission Cadeau</title>
+    <title>Mission Cadeau</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
@@ -57,13 +57,15 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js";
+      var loaderUrl = buildUrl + "/Web.loader.js?v=202611281209";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Web.data.unityweb",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
-        codeUrl: buildUrl + "/Web.wasm.unityweb",
+        dataUrl: buildUrl + "/Web.data.unityweb?v=202611281209",
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb?v=202611281209",
+        codeUrl: buildUrl + "/Web.wasm.unityweb?v=202611281209",
         streamingAssetsUrl: "StreamingAssets",
+        // Version dans les adresses + pas de cache Unity : jamais de mélange ancienne/nouvelle version
+        cacheControl: function (url) { return "no-store"; },
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
         // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
